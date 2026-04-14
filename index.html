@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mutual Fund Screener — India's Complete Fund Database</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark">M</span>
+        <span class="logo-text">FundScreener</span>
+      </a>
+      <div class="nav-links">
+        <a href="#advisor">Screener</a>
+        <a href="#explore">Explore</a>
+        <a href="#about">About</a>
+      </div>
+      <a href="#advisor" class="btn-primary nav-cta">Screen Funds &rarr;</a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile nav drawer -->
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+    <a href="#advisor" class="mobile-nav-link">Screener</a>
+    <a href="#explore" class="mobile-nav-link">Explore</a>
+    <a href="#about" class="mobile-nav-link">About</a>
+    <a href="#advisor" class="mobile-nav-link mobile-nav-cta">Screen Funds &rarr;</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-canvas">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="ticker-wrap">
+        <div class="ticker-track">
+          <span class="ticker-item ticker-up">HDFC Mid Cap &#9650; 2.1%</span>
+          <span class="ticker-item ticker-up">SBI Nifty Index &#9650; 1.4%</span>
+          <span class="ticker-item ticker-up">Axis ELSS &#9650; 3.2%</span>
+          <span class="ticker-item ticker-up">ICICI Bluechip &#9650; 0.8%</span>
+          <span class="ticker-item ticker-down">Nippon Liquid &#9660; 0.1%</span>
+          <span class="ticker-item ticker-up">Kotak Small Cap &#9650; 4.1%</span>
+          <span class="ticker-item ticker-up">Mirae Large Cap &#9650; 1.9%</span>
+          <span class="ticker-item ticker-up">DSP Flexi Cap &#9650; 2.5%</span>
+          <span class="ticker-item ticker-up">UTI Gilt Fund &#9650; 0.6%</span>
+          <span class="ticker-item ticker-down">Franklin Short Term &#9660; 0.2%</span>
+          <span class="ticker-item ticker-up">Tata Balanced Hybrid &#9650; 1.7%</span>
+          <span class="ticker-item ticker-up">HDFC Mid Cap &#9650; 2.1%</span>
+          <span class="ticker-item ticker-up">SBI Nifty Index &#9650; 1.4%</span>
+          <span class="ticker-item ticker-up">Axis ELSS &#9650; 3.2%</span>
+          <span class="ticker-item ticker-up">ICICI Bluechip &#9650; 0.8%</span>
+          <span class="ticker-item ticker-down">Nippon Liquid &#9660; 0.1%</span>
+          <span class="ticker-item ticker-up">Kotak Small Cap &#9650; 4.1%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span class="eyebrow-text">India's Complete Fund Database</span>
+      </div>
+
+      <h1 class="hero-title">
+        MUTUAL FUND<br/>
+        <em>SCREENER</em>
+      </h1>
+
+      <p class="hero-sub">
+        Screen, filter, and discover from 3,696 live schemes across 53 AMCs &mdash; matched to your goals, risk, and investment horizon.
+      </p>
+
+      <!-- Animated stats counter -->
+      <div class="hero-counter-bar">
+        <div class="counter-item">
+          <span class="counter-val" id="counter-schemes">0</span>
+          <span class="counter-lbl">Live Schemes</span>
+        </div>
+        <div class="counter-divider"></div>
+        <div class="counter-item">
+          <span class="counter-val" id="counter-amcs">0</span>
+          <span class="counter-lbl">AMCs</span>
+        </div>
+        <div class="counter-divider"></div>
+        <div class="counter-item">
+          <span class="counter-val" id="counter-cats">0</span>
+          <span class="counter-lbl">Categories</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#advisor" class="btn-primary btn-lg">
+          Find My Best Funds
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#explore" class="btn-ghost btn-lg">Browse All Funds</a>
+      </div>
+
+      <!-- Quick search bar in hero -->
+      <div class="hero-quicksearch">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="hero-search" placeholder="Quick search &mdash; try 'HDFC Mid Cap' or 'Index Fund'&hellip;" class="hero-search-input" />
+        <span class="hero-search-hint">&#9166; Search</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="visual-container">
+
+        <div class="float-card float-card-1">
+          <div class="fc1-icon">&#127919;</div>
+          <div class="fc1-text">
+            <strong>Personalised Picks</strong>
+            <span>Matched to your profile</span>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-header">
+            <span class="dash-title">Top Recommendations</span>
+            <div class="dash-ai-badge">
+              <span class="ai-dot"></span>
+              Smart Match
+            </div>
+          </div>
+
+          <div class="fund-row">
+            <div class="fr-rank gold-rank">1</div>
+            <div class="fr-info">
+              <div class="fr-name">HDFC Mid Cap Opportunities</div>
+              <div class="fr-cat">Equity &middot; Mid Cap</div>
+            </div>
+            <div class="fr-match">
+              <span class="fr-pct">94%</span>
+              <div class="fr-bar"><div class="fr-fill" style="width:94%"></div></div>
+            </div>
+          </div>
+
+          <div class="fund-row">
+            <div class="fr-rank silver-rank">2</div>
+            <div class="fr-info">
+              <div class="fr-name">SBI Nifty Index Fund</div>
+              <div class="fr-cat">Other &middot; Index Fund</div>
+            </div>
+            <div class="fr-match">
+              <span class="fr-pct">87%</span>
+              <div class="fr-bar"><div class="fr-fill" style="width:87%"></div></div>
+            </div>
+          </div>
+
+          <div class="fund-row">
+            <div class="fr-rank bronze-rank">3</div>
+            <div class="fr-info">
+              <div class="fr-name">Axis Long Term Equity</div>
+              <div class="fr-cat">Equity &middot; ELSS</div>
+            </div>
+            <div class="fr-match">
+              <span class="fr-pct">81%</span>
+              <div class="fr-bar"><div class="fr-fill" style="width:81%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="float-card float-card-2">
+          <div class="fc2-label">Top AMCs in our database</div>
+          <div class="fc2-amcs">
+            <span class="fc2-amc">HDFC</span>
+            <span class="fc2-amc">SBI</span>
+            <span class="fc2-amc">ICICI</span>
+            <span class="fc2-amc">Axis</span>
+            <span class="fc2-amc">Kotak</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ADVISOR / SCREENER -->
+  <section class="advisor-section" id="advisor">
+    <div class="section-header">
+      <span class="section-tag">Fund Screener</span>
+      <h2>Find Your Perfect Fund</h2>
+      <p>Our smart screener matches your profile to the best funds from 3,696 live schemes across 53 AMCs.</p>
+    </div>
+
+    <div class="advisor-inner">
+      <div class="steps-bar">
+        <div class="step active" data-step="1">
+          <div class="step-circle">1</div>
+          <span>Profile</span>
+        </div>
+        <div class="step-line" id="line-1-2"></div>
+        <div class="step" data-step="2">
+          <div class="step-circle">2</div>
+          <span>Goals</span>
+        </div>
+        <div class="step-line" id="line-2-3"></div>
+        <div class="step" data-step="3">
+          <div class="step-circle">3</div>
+          <span>Risk</span>
+        </div>
+        <div class="step-line" id="line-3-4"></div>
+        <div class="step" data-step="4">
+          <div class="step-circle">4</div>
+          <span>Results</span>
+        </div>
+      </div>
+
+      <div class="form-panels">
+
+        <!-- STEP 1 -->
+        <div class="form-panel active" id="panel-1">
+          <h3>Tell us about yourself</h3>
+          <p class="panel-sub">Help us understand your financial background</p>
+
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="inp-name" placeholder="e.g., Rahul Sharma" class="form-input" />
+          </div>
+
+          <div class="form-group">
+            <label>Age Group</label>
+            <div class="chip-group" id="chips-age">
+              <div class="chip" data-val="18-25">18&ndash;25</div>
+              <div class="chip" data-val="26-35">26&ndash;35</div>
+              <div class="chip" data-val="36-45">36&ndash;45</div>
+              <div class="chip" data-val="46-55">46&ndash;55</div>
+              <div class="chip" data-val="55+">55+</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Monthly Investment Amount</label>
+            <div class="chip-group" id="chips-amount">
+              <div class="chip" data-val="500">&#8377;500</div>
+              <div class="chip" data-val="1000">&#8377;1,000</div>
+              <div class="chip" data-val="5000">&#8377;5,000</div>
+              <div class="chip" data-val="10000">&#8377;10,000</div>
+              <div class="chip" data-val="50000">&#8377;50,000+</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Investment Experience</label>
+            <div class="chip-group" id="chips-exp">
+              <div class="chip" data-val="beginner">Beginner</div>
+              <div class="chip" data-val="intermediate">Intermediate</div>
+              <div class="chip" data-val="experienced">Experienced</div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-primary" onclick="nextStep(1)">Continue &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="form-panel" id="panel-2">
+          <h3>What are your goals?</h3>
+          <p class="panel-sub">Select all that apply &mdash; multiple goals are fine</p>
+
+          <div class="goal-cards" id="goal-cards">
+            <div class="goal-card" data-val="wealth">
+              <span class="goal-icon">&#128200;</span>
+              <strong>Wealth Creation</strong>
+              <p>Long-term capital appreciation</p>
+            </div>
+            <div class="goal-card" data-val="retirement">
+              <span class="goal-icon">&#127958;</span>
+              <strong>Retirement</strong>
+              <p>Build a comfortable retirement corpus</p>
+            </div>
+            <div class="goal-card" data-val="tax">
+              <span class="goal-icon">&#129534;</span>
+              <strong>Tax Saving</strong>
+              <p>Save tax under Section 80C</p>
+            </div>
+            <div class="goal-card" data-val="emergency">
+              <span class="goal-icon">&#128737;</span>
+              <strong>Emergency Fund</strong>
+              <p>Stable, accessible liquid savings</p>
+            </div>
+            <div class="goal-card" data-val="income">
+              <span class="goal-icon">&#128176;</span>
+              <strong>Regular Income</strong>
+              <p>Monthly/quarterly dividends or SWP</p>
+            </div>
+            <div class="goal-card" data-val="education">
+              <span class="goal-icon">&#127891;</span>
+              <strong>Education</strong>
+              <p>Build education corpus for children</p>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:28px">
+            <label>Investment Horizon</label>
+            <div class="chip-group" id="chips-horizon">
+              <div class="chip" data-val="short">Under 1 Year</div>
+              <div class="chip" data-val="medium">1&ndash;3 Years</div>
+              <div class="chip" data-val="long">3&ndash;7 Years</div>
+              <div class="chip" data-val="vlong">7+ Years</div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-ghost" onclick="prevStep(2)">&larr; Back</button>
+            <button class="btn-primary" onclick="nextStep(2)">Continue &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="form-panel" id="panel-3">
+          <h3>What's your risk appetite?</h3>
+          <p class="panel-sub">Be honest &mdash; this is the single most important input for accurate recommendations</p>
+
+          <div class="risk-cards" id="risk-cards">
+            <div class="risk-card" data-val="low" onclick="selectRisk(this)">
+              <div class="risk-header">
+                <span class="risk-icon">&#128994;</span>
+                <strong>Conservative</strong>
+              </div>
+              <div class="risk-card-inner">
+                <p>I prefer stability over returns. Capital protection matters most to me.</p>
+                <ul>
+                  <li>Liquid &amp; Overnight Funds</li>
+                  <li>Gilt &amp; Corporate Bond</li>
+                  <li>Ultra Short Duration</li>
+                </ul>
+              </div>
+            </div>
+            <div class="risk-card" data-val="medium" onclick="selectRisk(this)">
+              <div class="risk-header">
+                <span class="risk-icon">&#128993;</span>
+                <strong>Moderate</strong>
+              </div>
+              <div class="risk-card-inner">
+                <p>I want a balance of growth and safety. Some volatility is acceptable.</p>
+                <ul>
+                  <li>Large Cap &amp; Flexi Cap</li>
+                  <li>Balanced Hybrid Funds</li>
+                  <li>Index &amp; ETF Funds</li>
+                </ul>
+              </div>
+            </div>
+            <div class="risk-card" data-val="high" onclick="selectRisk(this)">
+              <div class="risk-header">
+                <span class="risk-icon">&#128308;</span>
+                <strong>Aggressive</strong>
+              </div>
+              <div class="risk-card-inner">
+                <p>I can stomach market swings for significantly higher long-term returns.</p>
+                <ul>
+                  <li>Small &amp; Mid Cap Funds</li>
+                  <li>Sectoral / Thematic</li>
+                  <li>Multi Cap &amp; Contra</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:28px">
+            <label>Preferred AMC (optional)</label>
+            <select class="form-input" id="inp-amc">
+              <option value="">Any AMC &mdash; best match across all</option>
+            </select>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-ghost" onclick="prevStep(3)">&larr; Back</button>
+            <button class="btn-primary" onclick="getRecommendations()">
+              Get My Recommendations &#10022;
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 4: RESULTS -->
+        <div class="form-panel" id="panel-4">
+          <div class="results-header">
+            <div class="results-intro">
+              <h3 id="results-title">Your Top Fund Picks</h3>
+              <p id="results-sub">Based on your profile</p>
+            </div>
+            <button class="btn-ghost btn-sm" onclick="resetAdvisor()">&#8634; Start Over</button>
+          </div>
+
+          <div id="results-loading" class="loading-state" style="display:none">
+            <div class="spinner"></div>
+            <p>Screening 3,696 schemes for your profile&hellip;</p>
+          </div>
+
+          <div id="results-list" class="results-list"></div>
+
+          <div id="results-footer" class="results-footer" style="display:none">
+            <p class="disclaimer">&#9888;&#65039; Mutual fund investments are subject to market risk. Please read all scheme-related documents carefully before investing. Past performance does not guarantee future results. This tool is for educational purposes only.</p>
+            <button class="btn-primary" onclick="document.getElementById('explore').scrollIntoView({behavior:'smooth'})">Browse All Funds &rarr;</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPLORE -->
+  <section class="explore-section" id="explore">
+    <div class="section-header">
+      <span class="section-tag">Full Database</span>
+      <h2>Explore All Schemes</h2>
+      <p>Search, filter, and discover from our complete database of 3,696 mutual fund schemes across 53 AMCs.</p>
+    </div>
+
+    <div class="explore-controls">
+      <div class="search-box">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="search-input" placeholder="Search funds by name, AMC, category, ISIN or scheme code&hellip;" class="search-input" />
+        <button class="search-clear" id="search-clear" onclick="clearSearch()" style="display:none">&#10005;</button>
+      </div>
+      <div class="filter-row">
+        <select class="filter-select" id="filter-type">
+          <option value="">All Types</option>
+          <option>Open Ended</option>
+          <option>Close Ended</option>
+          <option>Interval Fund</option>
+        </select>
+        <select class="filter-select" id="filter-category">
+          <option value="">All Categories</option>
+        </select>
+        <select class="filter-select" id="filter-amc">
+          <option value="">All AMCs</option>
+        </select>
+        <button class="btn-ghost btn-sm" onclick="clearFilters()">Clear All</button>
+      </div>
+    </div>
+
+    <div class="table-meta">
+      <span id="table-count">Loading&hellip;</span>
+      <div class="view-toggle">
+        <button class="view-btn active" id="btn-grid" onclick="setView('grid')" title="Grid view">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </button>
+        <button class="view-btn" id="btn-list" onclick="setView('list')" title="List view">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="funds-container" class="funds-grid"></div>
+    <div class="pagination" id="pagination"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="section-tag">About FundScreener</span>
+        <h2>Investing, made simple for every Indian.</h2>
+        <p>FundScreener aggregates scheme data from all AMFI-registered AMCs and uses smart matching to surface the right funds for retail investors &mdash; no jargon, no conflicts of interest, no commissions.</p>
+        <div class="about-features">
+          <div class="about-feat">
+            <span class="feat-icon">&#127919;</span>
+            <div>
+              <strong>Personalised Matching</strong>
+              <p>Our algorithm weighs your age, goals, risk tolerance, and time horizon to find your ideal funds.</p>
+            </div>
+          </div>
+          <div class="about-feat">
+            <span class="feat-icon">&#128202;</span>
+            <div>
+              <strong>Live Scheme Data</strong>
+              <p>Sourced directly from AMFI's scheme master &mdash; 3,696 live schemes from 53 registered AMCs.</p>
+            </div>
+          </div>
+          <div class="about-feat">
+            <span class="feat-icon">&#128274;</span>
+            <div>
+              <strong>Completely Unbiased</strong>
+              <p>No sponsored listings, no commissions. Pure data-driven recommendations for your benefit.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="category-cloud" id="category-cloud"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">M</span>
+        <span class="logo-text">FundScreener</span>
+        <p>Smart mutual fund screening for every Indian investor.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#advisor">Fund Screener</a>
+        <a href="#explore">Explore Funds</a>
+        <a href="#about">About</a>
+      </div>
+      <p class="footer-disclaimer">Data sourced from AMFI (Association of Mutual Funds in India). FundScreener is an independent, non-commercial platform for educational purposes only and does not constitute financial advice. Always consult a SEBI-registered investment advisor before making investment decisions. Mutual fund investments are subject to market risks.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal()"></div>
+  <div class="modal" id="fund-modal">
+    <button class="modal-close" onclick="closeModal()">&#10005;</button>
+    <div id="modal-content"></div>
+  </div>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">&#8679;</button>
+
+  <script src="funds_data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Hamburger menu
+    var hamburger = document.getElementById('nav-hamburger');
+    var drawer = document.getElementById('mobile-nav-drawer');
+    function closeDrawer() {
+      hamburger.classList.remove('open');
+      drawer.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+    hamburger.addEventListener('click', function() {
+      var isOpen = drawer.classList.contains('open');
+      if (isOpen) {
+        closeDrawer();
+      } else {
+        hamburger.classList.add('open');
+        drawer.classList.add('open');
+        hamburger.setAttribute('aria-expanded', 'true');
+      }
+    });
+    drawer.querySelectorAll('a').forEach(function(a) {
+      a.addEventListener('click', closeDrawer);
+    });
+
+    // Hero quick search
+    document.getElementById('hero-search').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        var val = this.value.trim();
+        if (!val) return;
+        var main = document.getElementById('search-input');
+        main.value = val;
+        main.dispatchEvent(new Event('input'));
+        document.getElementById('explore').scrollIntoView({behavior:'smooth'});
+      }
+    });
+
+    // Animated counters
+    function animateCounter(el, target) {
+      var current = 0;
+      var step = Math.ceil(target / 60);
+      var timer = setInterval(function() {
+        current = Math.min(current + step, target);
+        el.textContent = current.toLocaleString('en-IN');
+        if (current >= target) clearInterval(timer);
+      }, 18);
+    }
+
+    var observed = false;
+    var counterObs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting && !observed) {
+          observed = true;
+          animateCounter(document.getElementById('counter-schemes'), 3696);
+          animateCounter(document.getElementById('counter-amcs'), 53);
+          animateCounter(document.getElementById('counter-cats'), 50);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    var heroEl = document.getElementById('hero');
+    if (heroEl) counterObs.observe(heroEl);
+
+    // Back to top visibility
+    window.addEventListener('scroll', function() {
+      var btn = document.getElementById('back-to-top');
+      if (btn) btn.classList.toggle('visible', window.scrollY > 400);
+    });
+  </script>
+</body>
+</html>
